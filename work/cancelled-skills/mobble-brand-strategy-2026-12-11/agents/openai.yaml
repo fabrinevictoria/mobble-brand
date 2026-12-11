@@ -1,0 +1,4 @@
+interface:
+  display_name: "MOBBLE Brand Strategy"
+  short_description: "Preserva e aplica a estratégia da marca MOBBLE"
+  default_prompt: "Use $mobble-brand-strategy para desenvolver a próxima etapa da marca MOBBLE sem perder as decisões já aprovadas."
