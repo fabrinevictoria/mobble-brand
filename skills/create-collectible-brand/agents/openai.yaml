@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criação de marca colecionável"
+  short_description: "Planeja marcas, universos narrativos e identidades visuais"
+  default_prompt: "Crie ou desenvolva uma marca usando um processo estratégico, narrativo e visual por etapas."

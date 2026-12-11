@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sistema operacional de marca"
+  short_description: "Constrói e governa marcas por etapas"
+  default_prompt: "Use $build-brand-operating-system para estruturar uma marca e seu sistema de gestão do zero."

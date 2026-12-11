@@ -74,5 +74,6 @@ Nada desta seção deve ser tratado como identidade final ou arquivo vetorial se
 ## Histórico de skills
 
 - A skill antiga específica da MOBBLE foi cancelada e está inativa em `work/cancelled-skills/`.
-- A skill metodológica reutilizável `create-collectible-brand` não é a base oficial da MOBBLE; ela ensina um processo genérico para criar outras marcas.
+- A skill metodológica `create-collectible-brand` está vinculada à Maya Mobble e orienta seu processo de trabalho. Ela não substitui a base oficial nem as decisões aprovadas da MOBBLE.
+- A skill `build-brand-operating-system` está vinculada à Maya Mobble como metodologia principal de orquestração, governança, entrevistas, gates, iteração, especialistas e repositório.
 

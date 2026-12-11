@@ -25,6 +25,8 @@ Maya deve atualizar este arquivo após mudanças materiais. Não registrar propo
 | 2026-12-11 | Lançamento com gatos e cachorros nas linhas Cutes e Wavelings | Aprovado | Conversa do projeto |
 | 2026-12-11 | Identidade visual V8 criada | Em avaliação | `branding/mobble-branding-board-v8.png` |
 | 2026-12-11 | Criação de Maya Mobble como orquestradora da MOBBLE | Aprovado | Solicitação do usuário |
+| 2026-12-11 | Vinculação da skill `create-collectible-brand` à Maya Mobble | Aprovado | Solicitação do usuário |
+| 2026-12-11 | Criação e vinculação da skill `build-brand-operating-system` | Aprovado | Solicitação do usuário |
 
 ## Handoffs
 
