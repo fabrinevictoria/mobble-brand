@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Briefing estratégico e visual da marca MOBBLE.">
+  <title>MOBBLE — Briefing de Marca</title>
+  <style>
+    :root {
+      --blue: #5AA9E6;
+      --blue-deep: #257AB8;
+      --coral: #F28F79;
+      --cream: #FFF9F2;
+      --butter: #F3CE78;
+      --sage: #BFD3B5;
+      --sky: #9DCBDB;
+      --ink: #234052;
+      --ink-soft: #526A76;
+      --white: #FFFFFF;
+      --line: rgba(35, 64, 82, .12);
+      --shadow: 0 20px 60px rgba(35, 64, 82, .12);
+      --radius-xl: 2.25rem;
+      --radius-lg: 1.5rem;
+      --radius-md: 1rem;
+      --page: min(1180px, calc(100vw - 2rem));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(90,169,230,.18), transparent 28rem),
+        radial-gradient(circle at 94% 10%, rgba(242,143,121,.16), transparent 26rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: fixed;
+      top: .75rem;
+      left: .75rem;
+      z-index: 1000;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .reading-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 999;
+      width: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue), var(--coral), var(--butter));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,249,242,.84);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      width: var(--page);
+      min-height: 68px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -.035em;
+    }
+
+    .mini-mark {
+      width: 38px;
+      aspect-ratio: 1;
+      display: block;
+    }
+
+    .top-actions { display: flex; gap: .5rem; }
+    .action {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .65rem .95rem;
+      background: rgba(255,255,255,.62);
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .action:hover, .action:focus-visible { border-color: var(--blue); background: white; }
+
+    .hero {
+      position: relative;
+      width: var(--page);
+      min-height: calc(100vh - 68px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 7rem);
+      padding: 5rem 0;
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 1.25rem;
+      color: var(--blue-deep);
+      font-size: .84rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 15px 0 0 var(--butter);
+      margin-right: 15px;
+    }
+
+    .logo-lockup {
+      width: min(680px, 100%);
+      margin: 0 0 1.75rem;
+    }
+
+    .hero h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 5.8rem);
+      font-weight: 500;
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+    .hero h1 em { color: var(--coral); font-style: normal; }
+    .hero-lead {
+      max-width: 59ch;
+      margin: 1.65rem 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1.7rem;
+    }
+    .tag {
+      padding: .58rem .8rem;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--line);
+      font-size: .88rem;
+      font-weight: 760;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 580px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-symbol-stage {
+      position: relative;
+      width: min(510px, 92%);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 42% 58% 48% 52% / 45% 42% 58% 55%;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.9) 0 6px, transparent 7px),
+        radial-gradient(circle at 78% 72%, rgba(255,255,255,.75) 0 9px, transparent 10px),
+        linear-gradient(145deg, rgba(157,203,219,.5), rgba(255,249,242,.2) 56%, rgba(243,206,120,.34));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .brand-symbol-stage::before,
+    .brand-symbol-stage::after {
+      content: "";
+      position: absolute;
+      width: 34%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(191,211,181,.72);
+      filter: blur(1px);
+    }
+    .brand-symbol-stage::before { left: -11%; bottom: -8%; }
+    .brand-symbol-stage::after { right: -13%; top: -9%; background: rgba(242,143,121,.22); }
+    .brand-symbol-large { width: 72%; position: relative; z-index: 1; filter: drop-shadow(0 20px 24px rgba(24,69,92,.13)); }
+    .compact-lockup {
+      position: absolute;
+      right: 4%;
+      bottom: 3%;
+      z-index: 2;
+      width: 40%;
+      padding: .85rem 1rem;
+      border-radius: 22px;
+      background: rgba(255,249,242,.92);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: 0 14px 35px rgba(24,69,92,.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .pet-card {
+      position: absolute;
+      width: min(390px, 84vw);
+      aspect-ratio: .86;
+      border: 1px solid rgba(255,255,255,.68);
+      border-radius: 44% 44% 36% 36% / 30% 30% 43% 43%;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pet-card.cat {
+      z-index: 2;
+      transform: translate(-12%, -8%) rotate(-5deg);
+      background: var(--coral);
+    }
+    .pet-card.dog {
+      z-index: 1;
+      transform: translate(18%, 11%) rotate(7deg);
+      background: var(--sky);
+    }
+
+    .ears { position: absolute; inset: 0; }
+    .ear {
+      position: absolute;
+      top: -4%;
+      width: 42%;
+      height: 35%;
+      background: inherit;
+    }
+    .cat .ear { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .cat .ear:first-child { left: 2%; transform: rotate(-10deg); }
+    .cat .ear:last-child { right: 2%; transform: rotate(10deg); }
+    .dog .ear { top: 5%; width: 34%; height: 48%; border-radius: 60% 45% 70% 40%; background: var(--blue); }
+    .dog .ear:first-child { left: -7%; transform: rotate(18deg); }
+    .dog .ear:last-child { right: -7%; transform: rotate(-18deg) scaleX(-1); }
+
+    .face {
+      position: absolute;
+      inset: 23% 13% 11%;
+      border-radius: 48% 48% 42% 42%;
+      background: var(--cream);
+    }
+    .eyes {
+      position: absolute;
+      top: 39%; left: 24%; right: 24%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eye { width: 13px; height: 19px; border-radius: 50%; background: var(--ink); }
+    .nose {
+      position: absolute;
+      top: 56%; left: 50%;
+      width: 29px; height: 22px;
+      transform: translateX(-50%);
+      background: var(--butter);
+      clip-path: polygon(0 0,100% 0,50% 100%);
+      border-radius: 45%;
+    }
+    .joint {
+      position: absolute;
+      right: 10%; bottom: 13%;
+      width: 54px; aspect-ratio: 1;
+      border: 10px solid var(--cream);
+      border-radius: 50%;
+      background: var(--butter);
+    }
+
+    .orbit-word {
+      position: absolute;
+      right: 1%; bottom: 3%; z-index: 4;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-weight: 850;
+      font-size: .9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-status {
+      width: var(--page);
+      margin: -1.5rem auto 4rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .status-card {
+      padding: 1.2rem 1.3rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.72);
+    }
+    .status-label { font-size: .78rem; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
+    .status-card strong { display: block; margin-top: .35rem; font-size: 1.05rem; }
+    .approved .status-label { color: #3B7F60; }
+    .review .status-label { color: var(--blue-deep); }
+    .pending .status-label { color: #A76B20; }
+
+    .layout {
+      width: var(--page);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 96px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.63);
+      backdrop-filter: blur(14px);
+    }
+    .side-nav strong { display: block; padding: .45rem .65rem .7rem; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .side-nav a {
+      display: block;
+      padding: .58rem .65rem;
+      border-radius: .75rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: .91rem;
+      font-weight: 680;
+    }
+    .side-nav a:hover, .side-nav a.active { background: var(--cream); color: var(--blue-deep); }
+
+    main { min-width: 0; }
+    section {
+      scroll-margin-top: 95px;
+      padding: 2rem 0 5rem;
+      border-top: 1px solid var(--line);
+    }
+    section:first-child { border-top: 0; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+    .section-kicker {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--coral);
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -.04em;
+    }
+    h3 { margin: 0 0 .7rem; font-size: 1.08rem; line-height: 1.3; }
+    p { margin: .7rem 0; }
+    .muted { color: var(--ink-soft); }
+
+    .pill {
+      display: inline-flex;
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pill.approved { color: #3B7F60; background: rgba(191,211,181,.25); }
+    .pill.review { color: var(--blue-deep); background: rgba(157,203,219,.2); }
+    .pill.pending { color: #9A621E; background: rgba(243,206,120,.18); }
+
+    .grid-2, .grid-3, .grid-4 { display: grid; gap: 1rem; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      position: relative;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.75);
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 90px; height: 90px;
+      right: -36px; bottom: -40px;
+      border-radius: 50%;
+      background: var(--card-accent, rgba(90,169,230,.12));
+    }
+    .card.coral { --card-accent: rgba(242,143,121,.18); }
+    .card.yellow { --card-accent: rgba(243,206,120,.22); }
+    .card.green { --card-accent: rgba(191,211,181,.3); }
+    .card h3 { position: relative; z-index: 1; }
+    .card ul { margin: .7rem 0 0; padding-left: 1.1rem; }
+
+    .statement {
+      padding: clamp(1.6rem, 4vw, 3rem);
+      border-radius: var(--radius-xl);
+      background: var(--ink);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .statement p {
+      max-width: 38ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.55rem);
+      line-height: 1.2;
+    }
+    .statement small { display: block; margin-top: 1.2rem; color: var(--sky); }
+
+    .architecture {
+      display: grid;
+      gap: .8rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: white;
+    }
+    .arch-level { display: grid; gap: .8rem; }
+    .arch-box {
+      padding: 1rem 1.15rem;
+      border-radius: 1rem;
+      font-weight: 830;
+      text-align: center;
+    }
+    .arch-brand { background: var(--ink); color: white; font-size: 1.25rem; }
+    .arch-world { background: var(--butter); }
+    .arch-branches { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .arch-cute { background: rgba(242,143,121,.28); color: #9A493B; }
+    .arch-wave { background: rgba(90,169,230,.25); color: #226A9A; }
+    .arch-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin-top: .55rem; }
+    .arch-sub span { padding: .62rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--cream); font-size: .82rem; }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: white;
+      overflow: hidden;
+    }
+    summary {
+      padding: 1.2rem 1.3rem;
+      list-style: none;
+      font-weight: 850;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--coral); font-size: 1.3rem; }
+    details[open] summary::after { content: "−"; }
+    .details-body { padding: 0 1.3rem 1.35rem; color: var(--ink-soft); }
+
+    .quote {
+      margin: 0;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-left: 8px solid var(--coral);
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+      background: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      line-height: 1.65;
+    }
+
+    .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .signature {
+      min-height: 185px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius-xl);
+      color: white;
+    }
+    .signature:first-child { background: var(--blue); }
+    .signature:last-child { background: var(--coral); }
+    .signature p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.08; }
+
+    .palette { display: grid; grid-template-columns: repeat(6, minmax(105px,1fr)); gap: .65rem; }
+    .swatch {
+      min-height: 165px;
+      padding: .8rem;
+      border: 0;
+      border-radius: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-align: left;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(35,64,82,.08);
+      transition: transform .2s ease;
+    }
+    .swatch:hover { transform: translateY(-5px); }
+    .swatch strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+    .swatch span { font-size: .76rem; opacity: .78; }
+
+    .board-frame {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .board-frame img { width: 100%; }
+    .board-caption { padding: 1rem 1.2rem; display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-soft); font-size: .85rem; }
+
+    .ref-card a { color: var(--blue-deep); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+    .roadmap { display: grid; gap: .75rem; }
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: white;
+    }
+    .roadmap-icon { width: 46px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 15px; background: var(--cream); font-size: 1.2rem; }
+    .roadmap-item strong { display: block; }
+    .roadmap-item small { color: var(--ink-soft); }
+
+    footer {
+      margin-top: 4rem;
+      padding: 4rem 1rem;
+      background: var(--ink);
+      color: white;
+      text-align: center;
+    }
+    footer p { margin: .4rem auto; max-width: 56ch; color: rgba(255,255,255,.72); }
+    .footer-word { font-size: clamp(2.2rem, 6vw, 5.2rem); font-weight: 950; letter-spacing: -.06em; }
+    .footer-word span:first-child { color: var(--blue); }
+    .footer-word span:last-child { color: var(--coral); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .toast {
+      position: fixed;
+      right: 1rem; bottom: 1rem;
+      z-index: 500;
+      padding: .8rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 4rem; }
+      .hero-art { min-height: 490px; }
+      .layout { grid-template-columns: 1fr; }
+      .side-nav { position: relative; top: 0; display: flex; overflow-x: auto; gap: .25rem; }
+      .side-nav strong { display: none; }
+      .side-nav a { white-space: nowrap; }
+      .palette { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .top-actions .action:first-child { display: none; }
+      .hero { padding: 3rem 0; }
+      .hero-art { min-height: 390px; transform: scale(.88); }
+      .quick-status, .grid-2, .grid-3, .grid-4, .signature-grid { grid-template-columns: 1fr; }
+      .palette { grid-template-columns: repeat(2, 1fr); }
+      .section-head { grid-template-columns: 1fr; }
+      .arch-branches { grid-template-columns: 1fr; }
+      .roadmap-item { grid-template-columns: 42px 1fr; }
+      .roadmap-item .pill { grid-column: 2; justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      .topbar, .side-nav, .reading-progress, .top-actions, .toast { display: none !important; }
+      body { background: white; }
+      .hero { min-height: auto; page-break-after: always; }
+      .layout { display: block; width: 100%; }
+      section { break-inside: avoid; padding: 1.5rem 0; }
+      .reveal { opacity: 1; transform: none; }
+      .card, details, .board-frame { box-shadow: none; }
+      details .details-body { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="mini-brand" href="#inicio" aria-label="Voltar ao início">
+        <svg class="mini-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <path fill="#5AA9E6" d="M7 87V25C7 13 15 6 25 6c13 0 20 12 25 23C55 18 62 6 75 6c10 0 18 7 18 19v62H72V50c0-8-5-13-12-13-5 0-9 3-10 8-2-5-6-8-11-8-7 0-12 5-12 13v37Z"/>
+          <path fill="#FFF9F2" d="M28 30c0-11 9-19 22-19s22 8 22 19v18c0 14-9 24-22 24S28 62 28 48Z"/>
+          <ellipse cx="41" cy="40" rx="3.5" ry="6" fill="#146799"/><ellipse cx="59" cy="40" rx="3.5" ry="6" fill="#146799"/>
+          <path d="M43 49q7 8 14 0" fill="none" stroke="#146799" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="23" cy="61" r="8" fill="#FFF9F2"/><circle cx="77" cy="61" r="8" fill="#FFF9F2"/>
+          <path fill="#F28F79" stroke="#FFF9F2" stroke-width="4" d="M38 87V68a12 12 0 0 1 24 0v19Z"/><circle cx="56" cy="76" r="3" fill="#F3CE78"/>
+        </svg>
+        <span>MOBBLE</span>
+      </a>
+      <div class="top-actions">
+        <button class="action" type="button" id="copySummary">Copiar resumo</button>
+        <button class="action" type="button" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="inicio" class="hero">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Briefing oficial da marca</span>
+      <svg class="logo-lockup" viewBox="0 0 970 220" role="img" aria-label="Logo MOBBLE em azul e coral">
+        <path fill="#5AA9E6" d="M12 198V48C12 22 31 8 53 8c29 0 45 28 61 53 16-25 32-53 61-53 22 0 41 14 41 40v150h-61v-82c0-17-12-27-27-27-13 0-22 8-27 18-5-10-14-18-27-18-15 0-27 10-27 27v82Z"/>
+        <circle cx="303" cy="111" r="91" fill="#5AA9E6"/>
+        <circle cx="303" cy="111" r="55" fill="#FFF9F2"/>
+        <path d="M286 100h34l-17 21Z" fill="#F3CE78"/>
+        <text x="390" y="177" fill="#F28F79" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="157" font-weight="900" letter-spacing="-12">BBLE</text>
+      </svg>
+      <h1>Personagens que transformam <em>movimento</em> em histórias.</h1>
+      <p class="hero-lead">Uma marca de colecionáveis com personalidade, famílias e um universo que cresce a cada novo morador.</p>
+      <div class="hero-tags" aria-label="Características centrais">
+        <span class="tag">Colecionável</span>
+        <span class="tag">Afetiva</span>
+        <span class="tag">Contemporânea</span>
+        <span class="tag">Expansível</span>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" aria-label="Símbolo oficial conceitual da MOBBLE">
+      <div class="brand-symbol-stage">
+        <svg class="brand-symbol-large" viewBox="0 0 320 320" role="img" aria-label="Símbolo MOBBLE em forma de M, personagem e casa">
+          <path fill="#5AA9E6" d="M26 286V85c0-38 25-59 57-59 38 0 59 37 77 72 18-35 39-72 77-72 32 0 57 21 57 59v201h-69V167c0-21-15-34-34-34-15 0-26 9-31 22-5-13-16-22-31-22-19 0-34 13-34 34v119Z"/>
+          <path fill="#FFF9F2" d="M91 92c0-37 29-62 69-62s69 25 69 62v49c0 45-28 74-69 74s-69-29-69-74Z"/>
+          <ellipse cx="133" cy="118" rx="8" ry="13" fill="#146799"/><ellipse cx="187" cy="118" rx="8" ry="13" fill="#146799"/>
+          <path d="M139 142q21 22 42 0" fill="none" stroke="#146799" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="75" cy="188" r="22" fill="#FFF9F2"/><circle cx="245" cy="188" r="22" fill="#FFF9F2"/>
+          <path fill="#F28F79" stroke="#FFF9F2" stroke-width="12" d="M119 286v-62a41 41 0 0 1 82 0v62Z"/>
+          <circle cx="181" cy="252" r="9" fill="#F3CE78"/>
+        </svg>
+        <svg class="compact-lockup" viewBox="0 0 360 160" aria-label="Assinatura reduzida MOBBLE">
+          <g transform="translate(130 0) scale(.48)">
+            <path fill="#5AA9E6" d="M26 286V85c0-38 25-59 57-59 38 0 59 37 77 72 18-35 39-72 77-72 32 0 57 21 57 59v201h-69V167c0-21-15-34-34-34-15 0-26 9-31 22-5-13-16-22-31-22-19 0-34 13-34 34v119Z"/>
+            <path fill="#FFF9F2" d="M91 92c0-37 29-62 69-62s69 25 69 62v49c0 45-28 74-69 74s-69-29-69-74Z"/><ellipse cx="133" cy="118" rx="8" ry="13" fill="#146799"/><ellipse cx="187" cy="118" rx="8" ry="13" fill="#146799"/><path d="M139 142q21 22 42 0" fill="none" stroke="#146799" stroke-width="10" stroke-linecap="round"/><circle cx="75" cy="188" r="22" fill="#FFF9F2"/><circle cx="245" cy="188" r="22" fill="#FFF9F2"/><path fill="#F28F79" stroke="#FFF9F2" stroke-width="12" d="M119 286v-62a41 41 0 0 1 82 0v62Z"/><circle cx="181" cy="252" r="9" fill="#F3CE78"/>
+          </g>
+          <text x="180" y="151" text-anchor="middle" fill="#5AA9E6" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="40" font-weight="900">MO</text><text x="226" y="151" fill="#F28F79" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="40" font-weight="900">BBLE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-status reveal" aria-label="Estado do projeto">
+    <div class="status-card approved"><span class="status-label">Aprovado</span><strong>Estratégia, nome e narrativa</strong></div>
+    <div class="status-card review"><span class="status-label">Em avaliação</span><strong>Identidade visual V8</strong></div>
+    <div class="status-card pending"><span class="status-label">Pendente</span><strong>Arte final, jurídico e lançamento</strong></div>
+  </div>
+
+  <div class="layout">
+    <nav class="side-nav" aria-label="Navegação do briefing">
+      <strong>Conteúdo</strong>
+      <a href="#essencia">Essência</a>
+      <a href="#negocio">Negócio</a>
+      <a href="#publicos">Públicos</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#narrativa">Narrativa</a>
+      <a href="#personalidade">Personalidade</a>
+      <a href="#visual">Identidade visual</a>
+      <a href="#referencias">Referências</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+
+    <main id="conteudo">
+      <section id="essencia" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Fundamento</span><h2>A essência da MOBBLE</h2></div>
+          <span class="pill approved">Aprovado</span>
+        </div>
+        <div class="statement">
+          <p>A MOBBLE transforma pequenos modelos físicos em moradores com personalidade, vínculos e histórias que convidam a colecionar.</p>
+          <small>Não é apenas um objeto. É um personagem que encontra um lar.</small>
+        </div>
+        <div class="grid-4" style="margin-top:1rem">
+          <article class="card"><h3>Movimento</h3><p class="muted">Cada formato possui uma maneira própria de interagir e ganhar vida.</p></article>
+          <article class="card coral"><h3>Personalidade</h3><p class="muted">Cada morador precisa ser reconhecido por comportamento, história e expressão.</p></article>
+          <article class="card yellow"><h3>Pertencimento</h3><p class="muted">Famílias, encontros e diferenças constroem vínculo emocional.</p></article>
+          <article class="card green"><h3>Coleção</h3><p class="muted">O universo cresce com novos moradores, séries e histórias conectadas.</p></article>
+        </div>
+      </section>
+
+      <section id="negocio" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Realidade da oferta</span><h2>O que a marca entrega</h2></div>
+          <span class="pill approved">Aprovado</span>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Lançamento</h3>
+            <ul>
+              <li>Gatos e cachorros.</li>
+              <li>Personagens Cutes e Wavelings.</li>
+              <li>Itens físicos produzidos por impressão 3D.</li>
+              <li>Venda para todo o Brasil.</li>
+              <li>Site próprio e marketplaces.</li>
+              <li>Personalização básica e controlada.</li>
+            </ul>
+          </article>
+          <article class="card coral">
+            <h3>Visão de futuro</h3>
+            <ul>
+              <li>Novos animais, personagens e formatos.</li>
+              <li>Famílias e coleções temáticas.</li>
+              <li>Personalização modular avançada.</li>
+              <li>Acessórios, cenários e experiências.</li>
+              <li>Universo capaz de crescer além da impressão 3D.</li>
+            </ul>
+          </article>
+        </div>
+        <details style="margin-top:1rem">
+          <summary>Limite importante: personalização</summary>
+          <div class="details-body">No lançamento, comunicar somente opções previamente confirmadas, como cores, acessórios, bases, acabamento, nome em cartão ou embalagem e eventual versão chaveiro. Um criador totalmente modular é projeto futuro e não pode ser anunciado como disponível.</div>
+        </details>
+      </section>
+
+      <section id="publicos" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Pessoas</span><h2>Três públicos, um mesmo vínculo</h2></div>
+          <span class="pill approved">Aprovado</span>
+        </div>
+        <div class="grid-3">
+          <article class="card coral"><h3>Crianças</h3><p class="muted">Movimento, surpresa, personagens, brincadeira e descoberta.</p><strong>Valor percebido:</strong> interação e identificação.</article>
+          <article class="card yellow"><h3>Famílias e presentes</h3><p class="muted">Produtos afetivos, diferentes e fáceis de presentear.</p><strong>Valor percebido:</strong> significado e originalidade.</article>
+          <article class="card green"><h3>Colecionadores</h3><p class="muted">Design, acabamento, personalidade, séries e organização.</p><strong>Valor percebido:</strong> sistema e exclusividade.</article>
+        </div>
+        <p class="muted" style="margin-top:1.2rem">A marca deve ser compreensível para crianças e desejável para adultos, sem parecer excessivamente infantil.</p>
+      </section>
+
+      <section id="arquitetura" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Sistema de nomes</span><h2>Arquitetura da marca</h2></div>
+          <span class="pill approved">Aprovado</span>
+        </div>
+        <div class="architecture">
+          <div class="arch-box arch-brand">MOBBLE <small style="font-weight:500;opacity:.7">· marca comercial e site</small></div>
+          <div class="arch-box arch-world">Mobbleville <small>· universo narrativo</small></div>
+          <div class="arch-branches">
+            <div class="arch-box arch-cute">Cutes<div class="arch-sub"><span>Coleções</span><span>Famílias</span><span>Personagens</span></div></div>
+            <div class="arch-box arch-wave">Wavelings<div class="arch-sub"><span>Coleções</span><span>Famílias</span><span>Personagens</span></div></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:1rem">
+          <article class="card coral"><h3>Cutes</h3><p class="muted">Formas arredondadas, olhos grandes, expressões delicadas e interação de esconder e aparecer.</p><p><strong>Mensagem trabalhada:</strong> Cute faces. Sweet surprises.</p></article>
+          <article class="card"><h3>Wavelings</h3><p class="muted">Corpos articulados, seções conectadas, movimento ondulante e interação tátil.</p><p><strong>Mensagem trabalhada:</strong> Made to move.</p></article>
+        </div>
+      </section>
+
+      <section id="narrativa" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Universo</span><h2>Uma cidade aberta a novas histórias</h2></div>
+          <span class="pill approved">Aprovado</span>
+        </div>
+        <blockquote class="quote">
+          Entre colinas, árvores e caminhos que parecem mudar de direção, existe uma cidade que nem sempre aparece nos mapas: <strong>Mobbleville</strong>.<br><br>
+          Seus primeiros moradores foram gatos e cachorros. Alguns são Wavelings, conhecidos por seus corpos articulados e movimentos ondulantes. Outros são Cutes, reconhecidos pelos olhos grandes, formas arredondadas e pelo hábito de se esconder em suas pequenas casas, aparecendo quando menos se espera.<br><br>
+          Apesar das diferenças, todos são Mobbles. A cidade ainda possui ruas vazias, portas fechadas e caminhos desconhecidos — porque está apenas começando.
+        </blockquote>
+        <div class="signature-grid" style="margin-top:1rem">
+          <div class="signature"><small>Assinatura de marca</small><p>Every move tells a story.</p></div>
+          <div class="signature"><small>Assinatura narrativa</small><p>Every story finds a home.</p></div>
+        </div>
+      </section>
+
+      <section id="personalidade" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Voz e comportamento</span><h2>Fofa, sem ser infantilizada</h2></div>
+          <span class="pill approved">Direção aprovada</span>
+        </div>
+        <div class="grid-4">
+          <article class="card"><h3>Afetuosa</h3><p class="muted">Valoriza vínculos e pertencimento sem sentimentalismo excessivo.</p></article>
+          <article class="card coral"><h3>Expressiva</h3><p class="muted">Personalidade aparece em ações, formas e pequenas histórias.</p></article>
+          <article class="card yellow"><h3>Curiosa</h3><p class="muted">Convida à descoberta de novos moradores e caminhos.</p></article>
+          <article class="card green"><h3>Contemporânea</h3><p class="muted">Clara, comercial e adequada ao universo de design colecionável.</p></article>
+        </div>
+        <div class="grid-2" style="margin-top:1rem">
+          <article class="card"><h3>Usar</h3><ul><li>Linguagem simples, não simplista.</li><li>Humor leve e ações concretas.</li><li>Afeto com inteligência emocional.</li><li>Leitura infantil e ressonância adulta.</li></ul></article>
+          <article class="card coral"><h3>Evitar</h3><ul><li>Excesso de diminutivos.</li><li>“Mágica” como conceito genérico.</li><li>Fala de creche ou voz condescendente.</li><li>Pop, Popping ou Poplings como nomes públicos.</li></ul></article>
+        </div>
+      </section>
+
+      <section id="visual" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Sistema visual</span><h2>Direção visual V8</h2></div>
+          <span class="pill review">Em avaliação</span>
+        </div>
+        <p class="muted">A direção atual combina formas arredondadas, linguagem animal-first, wordmark em duas cores e um símbolo que compartilha a mesma construção formal do “M”. Mobbleville permanece como universo secundário, não como protagonista da identidade.</p>
+        <div class="palette" style="margin:1.4rem 0">
+          <button class="swatch" style="background:#5AA9E6" data-hex="#5AA9E6"><strong>Playful Blue</strong><span>#5AA9E6</span></button>
+          <button class="swatch" style="background:#F28F79" data-hex="#F28F79"><strong>Apricot Coral</strong><span>#F28F79</span></button>
+          <button class="swatch" style="background:#FFF9F2" data-hex="#FFF9F2"><strong>Porcelain Cream</strong><span>#FFF9F2</span></button>
+          <button class="swatch" style="background:#F3CE78" data-hex="#F3CE78"><strong>Sunny Butter</strong><span>#F3CE78</span></button>
+          <button class="swatch" style="background:#BFD3B5" data-hex="#BFD3B5"><strong>Soft Sage</strong><span>#BFD3B5</span></button>
+          <button class="swatch" style="background:#9DCBDB" data-hex="#9DCBDB"><strong>Clear Sky</strong><span>#9DCBDB</span></button>
+        </div>
+        <div class="board-frame">
+          <img src="../branding/mobble-branding-board-v8.png" alt="Branding board conceitual V8 da MOBBLE">
+          <div class="board-caption"><span>Branding Board V8</span><span>Conceito — não é arte final vetorial</span></div>
+        </div>
+        <details style="margin-top:1rem">
+          <summary>O que ainda falta para a identidade final</summary>
+          <div class="details-body">Aprovação formal, desenho vetorial, ajuste de proporções e kerning, versões monocromáticas, área de proteção, testes de redução, contraste, impressão e aplicações físicas.</div>
+        </details>
+      </section>
+
+      <section id="referencias" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Inspiração funcional</span><h2>Referências com papéis distintos</h2></div>
+          <span class="pill approved">Mapeado</span>
+        </div>
+        <div class="grid-3">
+          <article class="card ref-card"><h3>Wigglitz</h3><p class="muted">Ecossistema comercial, bundles, guias, clube, drops e acessórios.</p><a href="https://wigglitz.com/" target="_blank" rel="noreferrer">Abrir referência</a></article>
+          <article class="card coral ref-card"><h3>Popping Animal Maker</h3><p class="muted">Mecanismo dos Cutes e possível personalização modular futura.</p><a href="https://poppinganimalmaker.com/" target="_blank" rel="noreferrer">Abrir referência</a></article>
+          <article class="card green ref-card"><h3>Cute Flexi Maker</h3><p class="muted">Articulação, movimento segmentado e interação dos Wavelings.</p><a href="https://cutefleximaker.com/" target="_blank" rel="noreferrer">Abrir referência</a></article>
+        </div>
+        <p class="muted">As referências orientam mecanismos e experiências. Nomes, personagens, identidade visual, interface e trade dress não devem ser copiados.</p>
+      </section>
+
+      <section id="roadmap" class="reveal">
+        <div class="section-head">
+          <div><span class="section-kicker">Próximas decisões</span><h2>Roadmap da marca</h2></div>
+          <span class="pill pending">Pendente</span>
+        </div>
+        <div class="roadmap">
+          <div class="roadmap-item"><span class="roadmap-icon">✦</span><div><strong>Aprovar ou revisar a identidade V8</strong><small>Direção visual ainda em avaliação.</small></div><span class="pill review">Em avaliação</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">M</span><div><strong>Desenvolver logo e símbolo vetoriais</strong><small>Com redução, área de proteção e versões técnicas.</small></div><span class="pill pending">Pendente</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">§</span><div><strong>Realizar busca jurídica formal</strong><small>Nome MOBBLE ainda não possui liberação formal.</small></div><span class="pill pending">Pendente</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">#</span><div><strong>Definir preços e posicionamento de valor</strong><small>Faixas comerciais ainda não informadas.</small></div><span class="pill pending">Pendente</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">◉</span><div><strong>Criar coleção, famílias e personagens iniciais</strong><small>Transformar arquitetura em portfólio de lançamento.</small></div><span class="pill pending">Pendente</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">□</span><div><strong>Embalagens, site e marketplaces</strong><small>Desenvolver depois da consolidação visual e comercial.</small></div><span class="pill pending">Pendente</span></div>
+          <div class="roadmap-item"><span class="roadmap-icon">▶</span><div><strong>Campanha de lançamento</strong><small>Definir mensagem, sequência, oferta e medição.</small></div><span class="pill pending">Pendente</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-word"><span>MO</span><span>BBLE</span></div>
+    <p>Every move tells a story. Every story finds a home.</p>
+    <p>Briefing estratégico · identidade visual em avaliação</p>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const sections = [...document.querySelectorAll('main section')];
+    const navLinks = [...document.querySelectorAll('.side-nav a')];
+    const progress = document.querySelector('.reading-progress');
+    const toast = document.querySelector('.toast');
+
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      progress.style.width = `${max > 0 ? (doc.scrollTop / max) * 100 : 0}%`;
+    }, { passive: true });
+
+    document.querySelectorAll('.swatch').forEach(swatch => {
+      swatch.addEventListener('click', async () => {
+        const hex = swatch.dataset.hex;
+        try { await navigator.clipboard.writeText(hex); showToast(`${hex} copiado`); }
+        catch { showToast(hex); }
+      });
+    });
+
+    document.getElementById('copySummary').addEventListener('click', async () => {
+      const text = `MOBBLE é uma marca de personagens colecionáveis que transforma movimento e formas físicas em personalidades, famílias e histórias conectadas. Marca comercial: MOBBLE. Universo: Mobbleville. Personagens: Mobbles. Linhas: Cutes e Wavelings. Lançamento: gatos e cachorros, venda no Brasil por site e marketplaces. Assinaturas: Every move tells a story. Every story finds a home.`;
+      try { await navigator.clipboard.writeText(text); showToast('Resumo copiado'); }
+      catch { showToast('Não foi possível copiar'); }
+    });
+  </script>
+</body>
+</html>

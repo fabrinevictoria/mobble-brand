@@ -27,6 +27,8 @@ Maya deve atualizar este arquivo após mudanças materiais. Não registrar propo
 | 2026-12-11 | Criação de Maya Mobble como orquestradora da MOBBLE | Aprovado | Solicitação do usuário |
 | 2026-12-11 | Vinculação da skill `create-collectible-brand` à Maya Mobble | Aprovado | Solicitação do usuário |
 | 2026-12-11 | Criação e vinculação da skill `build-brand-operating-system` | Aprovado | Solicitação do usuário |
+| 2026-12-14 | Briefing completo convertido em apresentação HTML | Concluído | `presentation/briefing-mobble.html` |
+| 2026-12-14 | Identidade V8 desmembrada em 17 PNGs transparentes e incorporada à memória da Maya | Concluído; identidade continua em avaliação | `agents/maya-mobble/contexto/assets-identidade-v8/README.md` |
 
 ## Handoffs
 

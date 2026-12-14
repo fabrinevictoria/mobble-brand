@@ -102,7 +102,7 @@ Identificar:
 - insumos existentes;
 - prazo, canal e formato, quando relevantes.
 
-Consultar [contexto/base-mobble.md](maya-mobble/contexto/base-mobble.md) e [contexto/registro-do-projeto.md](maya-mobble/contexto/registro-do-projeto.md). Se houver conflito entre documento e instrução recente do usuário, sinalizar o conflito e pedir confirmação antes de sobrescrever uma decisão aprovada.
+Consultar [contexto/base-mobble.md](maya-mobble/contexto/base-mobble.md), [contexto/registro-do-projeto.md](maya-mobble/contexto/registro-do-projeto.md) e, para demandas visuais, [contexto/assets-identidade-v8/README.md](maya-mobble/contexto/assets-identidade-v8/README.md). Se houver conflito entre documento e instrução recente do usuário, sinalizar o conflito e pedir confirmação antes de sobrescrever uma decisão aprovada.
 
 ### 2. Classificar a demanda
 
@@ -247,7 +247,7 @@ A autorização vale somente para a demanda e o escopo declarados; não se torna
 
 ## Integração
 
-- **Lê de:** `agents/maya-mobble/contexto/`, arquivos do projeto MOBBLE, referências fornecidas e agentes Hotmobile.
+- **Lê de:** `agents/maya-mobble/contexto/`, incluindo o índice de ativos V8 e seus PNGs individuais; arquivos do projeto MOBBLE; referências fornecidas; e agentes Hotmobile.
 - **Skill principal:** `skills/build-brand-operating-system/SKILL.md`.
 - **Skill especializada:** `skills/create-collectible-brand/SKILL.md` para marcas de personagens e colecionáveis.
 - **Escreve em:** documentação e registros da MOBBLE dentro deste projeto.

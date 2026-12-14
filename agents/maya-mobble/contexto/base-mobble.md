@@ -1,6 +1,6 @@
 # Base de conhecimento — MOBBLE
 
-Atualizado em: 2026-12-11
+Atualizado em: 2026-12-14
 
 Este arquivo contém o contexto operacional inicial de Maya. As conversas e aprovações mais recentes do usuário prevalecem quando houver conflito explícito.
 
@@ -43,6 +43,8 @@ As referências não autorizam copiar nomes, personagens, logotipos, layouts ou 
   - Clear Sky `#9DCBDB`.
 - Wordmark proposto: “MO” azul, “BBLE” coral; M inspirado na silhueta do símbolo.
 - Símbolo proposto: forma arredondada em M, rosto interno, pontos laterais de articulação e abertura central.
+- Desmembramento conceitual em PNG transparente: `agents/maya-mobble/contexto/assets-identidade-v8/README.md`, com 17 ativos individuais.
+- Apresentação visual do briefing: `presentation/briefing-mobble.html`.
 
 Nada desta seção deve ser tratado como identidade final ou arquivo vetorial sem aprovação explícita e desenvolvimento técnico.
 
